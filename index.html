@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>✨ Repaso de Lenguajes – Victoria 6to Primaria</title>
+  <meta name="description" content="App interactiva de estudio para el examen de Lenguajes de 6to primaria de Victoria. Temas: medios de comunicación, nota informativa, multilingüismo, indigenismos, acento diacrítico y más." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Baloo+2:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- PANTALLA DE INICIO -->
+  <div id="screen-home" class="screen active">
+    <div class="home-bg">
+      <div class="floating-stars">
+        <span class="star s1">⭐</span>
+        <span class="star s2">🌟</span>
+        <span class="star s3">✨</span>
+        <span class="star s4">⭐</span>
+        <span class="star s5">🌟</span>
+      </div>
+      <div class="home-content">
+        <div class="home-avatar">📚</div>
+        <h1 class="home-title">¡Hola, Victoria! 👋</h1>
+        <p class="home-subtitle">Tu repaso de <strong>Lenguajes</strong><br />6to Primaria</p>
+        <div class="progress-bar-wrap">
+          <div class="progress-label">Tu progreso: <span id="global-progress-text">0%</span></div>
+          <div class="progress-bar-bg"><div class="progress-bar-fill" id="global-progress-bar"></div></div>
+        </div>
+        <div class="units-grid">
+          <!-- UNIDAD 1 -->
+          <div class="unit-card" id="unit1-card" onclick="openUnit(1)">
+            <div class="unit-emoji">📰</div>
+            <div class="unit-info">
+              <div class="unit-label">Unidad 1</div>
+              <div class="unit-title">Medios de Comunicación</div>
+              <div class="unit-topics">7 lecciones · Periódico · Nota informativa</div>
+            </div>
+            <div class="unit-arrow">›</div>
+          </div>
+          <!-- UNIDAD 2 -->
+          <div class="unit-card" id="unit2-card" onclick="openUnit(2)">
+            <div class="unit-emoji">🗣️</div>
+            <div class="unit-info">
+              <div class="unit-label">Unidad 2</div>
+              <div class="unit-title">Lenguaje y Diversidad</div>
+              <div class="unit-topics">Multilingüismo · Indigenismos · Acentos</div>
+            </div>
+            <div class="unit-arrow">›</div>
+          </div>
+        </div>
+        <button class="btn-mega" onclick="startAllQuiz()">🎯 ¡Quizz General!</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- PANTALLA DE UNIDAD -->
+  <div id="screen-unit" class="screen">
+    <div class="unit-header" id="unit-header">
+      <button class="btn-back" onclick="goHome()">← Inicio</button>
+      <div class="unit-header-title" id="unit-header-title"></div>
+    </div>
+    <div class="lessons-list" id="lessons-list"></div>
+  </div>
+
+  <!-- PANTALLA DE LECCIÓN (Tarjetas/Flashcards) -->
+  <div id="screen-lesson" class="screen">
+    <div class="lesson-header">
+      <button class="btn-back" id="lesson-back-btn">← Volver</button>
+      <div class="lesson-header-title" id="lesson-header-title"></div>
+    </div>
+    <div class="lesson-body">
+      <!-- TAB BAR -->
+      <div class="tab-bar">
+        <button class="tab-btn active" id="tab-learn" onclick="switchTab('learn')">📖 Aprender</button>
+        <button class="tab-btn" id="tab-cards" onclick="switchTab('cards')">🃏 Tarjetas</button>
+        <button class="tab-btn" id="tab-quiz" onclick="switchTab('quiz')">🎯 Quiz</button>
+      </div>
+      <!-- LEARN TAB -->
+      <div id="tab-content-learn" class="tab-content active">
+        <div class="learn-content" id="learn-content"></div>
+      </div>
+      <!-- CARDS TAB -->
+      <div id="tab-content-cards" class="tab-content">
+        <div class="flashcard-area">
+          <div class="flashcard-counter" id="card-counter"></div>
+          <div class="flashcard-container" id="flashcard-container">
+            <div class="flashcard" id="flashcard" onclick="flipCard()">
+              <div class="flashcard-inner" id="flashcard-inner">
+                <div class="flashcard-front" id="card-front"></div>
+                <div class="flashcard-back" id="card-back"></div>
+              </div>
+            </div>
+          </div>
+          <p class="card-hint">👆 Toca la tarjeta para ver la respuesta</p>
+          <div class="card-nav">
+            <button class="btn-nav" id="card-prev" onclick="prevCard()">◀ Anterior</button>
+            <button class="btn-nav" id="card-next" onclick="nextCard()">Siguiente ▶</button>
+          </div>
+        </div>
+      </div>
+      <!-- QUIZ TAB -->
+      <div id="tab-content-quiz" class="tab-content">
+        <div id="quiz-area"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PANTALLA DE QUIZ GENERAL -->
+  <div id="screen-quiz-all" class="screen">
+    <div class="lesson-header">
+      <button class="btn-back" onclick="goHome()">← Inicio</button>
+      <div class="lesson-header-title">🎯 Quiz General</div>
+    </div>
+    <div class="lesson-body">
+      <div id="quiz-all-area"></div>
+    </div>
+  </div>
+
+  <!-- PANTALLA DE RESULTADOS -->
+  <div id="screen-results" class="screen">
+    <div class="results-container" id="results-container"></div>
+  </div>
+
+  <!-- CONFETTI CONTAINER -->
+  <div id="confetti-container"></div>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
